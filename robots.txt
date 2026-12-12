@@ -5,6 +5,8 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 Disallow: /private/
+Disallow: /feeds/
+Disallow: /images/feed/
 
 # AI search & answer engines (explicitly allowed so the site can be cited)
 User-agent: OAI-SearchBot
@@ -24,8 +26,12 @@ Allow: /
 
 User-agent: Bingbot
 Allow: /
+Disallow: /feeds/
+Disallow: /images/feed/
 
 User-agent: Googlebot
 Allow: /
+Disallow: /feeds/
+Disallow: /images/feed/
 
 Sitemap: https://www.ninesmedia.com/sitemap.xml
