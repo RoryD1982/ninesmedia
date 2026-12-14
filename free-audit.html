@@ -317,5 +317,74 @@
 </a>
 
 <script src="/js/nav.js" defer></script>
+<script>
+(function () {
+  var form = document.getElementById('audit-form');
+  if (!form) return;
+  var dots = document.querySelectorAll('.audit-step-dot');
+  var indicator = document.querySelector('.audit-steps-indicator');
+  var submitBtn = form.querySelector('button[type="submit"]');
+  var errorBox = document.createElement('p');
+  errorBox.setAttribute('role', 'alert');
+  errorBox.style.cssText = 'color:#FF2D6B;font-size:0.9rem;margin-top:1rem;display:none;';
+  submitBtn.parentNode.insertAdjacentElement('afterend', errorBox);
+
+  function showStep(n) {
+    form.querySelectorAll('.audit-fieldset').forEach(function (fs) {
+      fs.classList.toggle('active', fs.dataset.fieldset == n);
+    });
+    dots.forEach(function (d) { d.classList.toggle('active', +d.dataset.step <= n); });
+    if (indicator) indicator.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function validate(scope) {
+    var ok = true;
+    scope.querySelectorAll('[required]').forEach(function (inp) {
+      if (inp.type === 'radio') {
+        var checked = scope.querySelector('[name="' + inp.name + '"]:checked');
+        inp.closest('.audit-radio-group').style.outline = checked ? '' : '2px solid #FF2D6B';
+        if (!checked) ok = false;
+      } else {
+        var bad = !inp.value.trim() || (inp.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inp.value.trim()));
+        inp.style.borderColor = bad ? '#FF2D6B' : '';
+        if (bad) ok = false;
+      }
+    });
+    return ok;
+  }
+
+  form.querySelectorAll('.audit-next').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (validate(form.querySelector('.audit-fieldset.active'))) showStep(+this.dataset.next);
+    });
+  });
+  form.querySelectorAll('.audit-back').forEach(function (btn) {
+    btn.addEventListener('click', function () { showStep(+this.dataset.back); });
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    errorBox.style.display = 'none';
+    if (!validate(form.querySelector('.audit-fieldset.active'))) return;
+    var label = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
+    fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+      .then(function (r) {
+        if (!r.ok) throw new Error('bad status');
+        form.querySelectorAll('.audit-fieldset').forEach(function (f) { f.hidden = true; });
+        if (indicator) indicator.hidden = true;
+        document.getElementById('audit-success').hidden = false;
+        if (typeof gtag === 'function') gtag('event', 'generate_lead', { form_type: 'free_audit' });
+      })
+      .catch(function () {
+        submitBtn.disabled = false;
+        submitBtn.textContent = label;
+        errorBox.innerHTML = 'Something went wrong sending your request. Please try again, or email us at <a href="mailto:info@ninesmedia.co.za">info@ninesmedia.co.za</a>.';
+        errorBox.style.display = 'block';
+      });
+  });
+})();
+</script>
 </body>
 </html>
