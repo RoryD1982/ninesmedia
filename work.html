@@ -178,6 +178,17 @@
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .wk-tile.concept{background:#111;border-color:#222;color:#eee}:root:not([data-theme="light"]) .wk-tile.concept .wk-h{color:#eee}}
 @media (prefers-reduced-motion: reduce){.wk-tile,.wk-tile:before,.wk-go i{transition:none}}
 </style>
+<style>
+.nm-concepts{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem}
+.nm-concepts figure{margin:0}
+.nm-concepts img{width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.nm-concepts figcaption{margin-top:.6rem;font-size:.85rem;color:#666}
+.nm-concepts figcaption b{color:#0a0a0a;font-weight:600}
+.nm-concept-fig{margin:2rem 0}
+.nm-concept-fig img{width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.nm-concept-fig figcaption{margin-top:.6rem;font-size:.85rem;color:#666}
+@media (max-width:700px){.nm-concepts{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 
@@ -302,6 +313,15 @@
       </div>
     </div>
   </section>
+<section class="section" aria-labelledby="wk-concepts-h">
+  <div class="section-inner">
+    <p class="section-label">Creative</p>
+    <h2 class="section-title" id="wk-concepts-h" style="margin-bottom:.75rem">Creative Concepts</h2>
+    <p class="section-subtitle" style="margin-bottom:2.5rem;max-width:640px">Our client case studies are anonymised, so here's a look at our creative thinking through original concepts designed by our team.</p>
+    <div class="nm-concepts"><figure><img src="/images/concepts/social-800.webp" srcset="/images/concepts/social-800.webp 800w, /images/concepts/social.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="A creative concept for a coffee brand: three Instagram ads in phone frames" width="1600" height="1000" loading="lazy" decoding="async"><figcaption><b>Kalahari Roast</b> · Social launch campaign · Creative concept</figcaption></figure><figure><img src="/images/concepts/brand-800.webp" srcset="/images/concepts/brand-800.webp 800w, /images/concepts/brand.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="A creative concept brand identity board with logo, colours, typography, business card and app icons" width="1600" height="1000" loading="lazy" decoding="async"><figcaption><b>Umoya Wellness Studio</b> · Brand identity · Creative concept</figcaption></figure><figure><img src="/images/concepts/website-800.webp" srcset="/images/concepts/website-800.webp 800w, /images/concepts/website.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="A creative concept website for a solar installer, shown on a laptop and phone" width="1600" height="1000" loading="lazy" decoding="async"><figcaption><b>Northgate Solar</b> · Website design · Creative concept</figcaption></figure><figure><img src="/images/concepts/ads-800.webp" srcset="/images/concepts/ads-800.webp 800w, /images/concepts/ads.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="A creative concept set of Google search ads and display banners for a solar installer" width="1600" height="1000" loading="lazy" decoding="async"><figcaption><b>Northgate Solar</b> · Search &amp; display ads · Creative concept</figcaption></figure><figure><img src="/images/concepts/story-800.webp" srcset="/images/concepts/story-800.webp 800w, /images/concepts/story.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="A creative concept storyboard for a 30-second coffee brand video" width="1600" height="1000" loading="lazy" decoding="async"><figcaption><b>Kalahari Roast</b> · Video storyboard · Creative concept</figcaption></figure></div>
+  </div>
+</section>
+
 
 <!-- CTA -->
 <section class="section section-dark">
