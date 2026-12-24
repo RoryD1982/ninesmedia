@@ -273,6 +273,18 @@
 .intl-price th:first-child,.intl-price td:first-child{text-align:left;font-weight:600;white-space:normal;min-width:9rem}
 .intl-price td{text-align:right;font-variant-numeric:tabular-nums}
 </style>
+<style>
+.nm-globe-band{background:#0a0a0a;color:#fff;border-radius:16px;padding:clamp(1.25rem,3vw,2.25rem);margin:2rem 0;display:grid;grid-template-columns:1fr 1.1fr;gap:1.5rem;align-items:center}
+.nm-globe-band h2{color:#fff;margin-top:0}
+.nm-globe-band p{color:#ccc}
+.nm-globe-band canvas{width:100%;aspect-ratio:1/1;display:block;cursor:grab;touch-action:none}
+.nm-globe-band canvas:active{cursor:grabbing}
+.nm-clocks{list-style:none;padding:0 !important;margin:1rem 0 0 !important;display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.nm-clocks li{background:#161616;border-radius:10px;padding:.6rem .8rem;font-size:.9rem;color:#bbb;margin:0}
+.nm-clocks b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:1.5rem;color:#fff;line-height:1.1}
+.nm-clocks li.hq b{color:#FF2D6B}
+@media (max-width:760px){.nm-globe-band{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <!-- Google tag (gtag.js) -->
@@ -327,6 +339,23 @@
   <div class="article-body">
 
     <p>Nines Media is a digital marketing agency based in Johannesburg, South Africa, working with businesses in the UK, the United States, Australia and New Zealand. You get a senior team that plans, builds and runs your campaigns itself, for less than most local agencies charge, with no lock-in contract.</p>
+
+
+    <section class="nm-globe-band" aria-labelledby="nm-globe-h">
+      <div>
+        <h2 id="nm-globe-h">From Johannesburg to Your Time Zone</h2>
+        <p>One team in Johannesburg, running campaigns for businesses in the UK, the US, Australia and New Zealand. Drag the globe to explore.</p>
+        <ul class="nm-clocks">
+          <li class="hq"><b data-nm-clock="Africa/Johannesburg">--:--</b>Johannesburg (Nines)</li>
+          <li><b data-nm-clock="Europe/London">--:--</b>London</li>
+          <li><b data-nm-clock="America/New_York">--:--</b>New York</li>
+          <li><b data-nm-clock="America/Los_Angeles">--:--</b>Los Angeles</li>
+          <li><b data-nm-clock="Australia/Sydney">--:--</b>Sydney</li>
+          <li><b data-nm-clock="Pacific/Auckland">--:--</b>Auckland</li>
+        </ul>
+      </div>
+      <canvas data-nm-globe role="img" aria-label="Globe showing Johannesburg connected to London, New York, Los Angeles, Sydney and Auckland"></canvas>
+    </section>
 
     <h2>Why Businesses Abroad Work With Us</h2>
     <div class="svc-grid">
@@ -412,5 +441,6 @@
   if(btn && menu){btn.addEventListener('click',()=>{menu.classList.toggle('open');btn.classList.toggle('open');});}
 </script>
 <script src="/js/nav.js" defer></script>
+<script src="../js/globe.js" defer></script>
 </body>
 </html>

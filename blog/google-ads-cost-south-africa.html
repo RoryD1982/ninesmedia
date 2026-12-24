@@ -179,6 +179,65 @@
     <blockquote>Monthly budget = (leads you need) × (cost per lead target) ÷ (expected conversion rate)</blockquote>
     <p>Example: You need 20 leads per month. Your target cost per lead is R300. Your landing page converts at 5% (1 in 20 clicks becomes a lead). That means you need 400 clicks at R300 ÷ 20 = R15 per click. Monthly budget: 400 × R15 = R6,000 in ad spend, plus management fees.</p>
     <p>As a rough rule of thumb for South African SMEs: <strong>R5,000–R15,000 per month in ad spend</strong> is the minimum meaningful budget for most service businesses running Search campaigns. Below that, your daily budget is so thin that Google can't gather enough data to optimise, and your ads may stop showing entirely by mid-afternoon.</p>
+<style>
+.nm-calc{background:#0a0a0a;color:#fff;border-radius:14px;padding:clamp(1.25rem,3vw,2rem);margin:2rem 0}
+.nm-calc h3{font-family:'Barlow Condensed',sans-serif;font-size:1.6rem;margin:0 0 .25rem;color:#fff}
+.nm-calc .sub{color:#bbb;margin:0 0 1.25rem;font-size:.95rem}
+.nm-calc .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.nm-calc label{display:block;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:#bbb;margin-bottom:.35rem;font-weight:600}
+.nm-calc select,.nm-calc input[type=number]{width:100%;padding:.65rem .7rem;border-radius:8px;border:1px solid #333;background:#161616;color:#fff;font-size:1rem}
+.nm-calc .checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.4rem .9rem;margin-top:1rem}
+.nm-calc .checks label{text-transform:none;letter-spacing:0;font-size:.95rem;color:#eee;font-weight:400;display:flex;gap:.5rem;align-items:center;margin:0}
+.nm-calc .out{margin-top:1.5rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem}
+.nm-calc .stat{background:#161616;border-radius:10px;padding:1rem}
+.nm-calc .stat b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:1.9rem;color:#FF2D6B;line-height:1.1}
+.nm-calc .stat span{font-size:.85rem;color:#bbb}
+.nm-calc .note{font-size:.85rem;color:#aaa;margin-top:1rem}
+.nm-calc .warn{color:#FFB3C7;font-size:.9rem;margin-top:.75rem}
+.nm-calc a.cta{display:inline-block;margin-top:1rem;background:#FF2D6B;color:#fff;padding:.75rem 1.2rem;border-radius:8px;text-decoration:none;font-weight:600}
+</style>
+<section class="nm-calc" id="google-ads-budget-calculator" aria-labelledby="gabc-h">
+  <h3 id="gabc-h">Google Ads Budget Calculator</h3>
+  <p class="sub">Work out the monthly ad spend you need for the number of leads you want, using the formula above and the CPC ranges in this guide.</p>
+  <div class="grid">
+    <div><label for="gabc-ind">Industry</label>
+      <select id="gabc-ind">
+        <option value="82">Legal services (R45–R120)</option><option value="62">Financial services (R35–R90)</option>
+        <option value="40">Medical / dental (R20–R60)</option><option value="30">Education / training (R15–R45)</option>
+        <option value="36">Real estate (R18–R55)</option><option value="21" selected>Home services (R12–R30)</option>
+        <option value="11">E-commerce / retail (R4–R18)</option><option value="8">Restaurants / hospitality (R3–R12)</option>
+      </select></div>
+    <div><label for="gabc-cpc">Cost per click (R)</label><input type="number" id="gabc-cpc" min="1" step="1" value="21"></div>
+    <div><label for="gabc-leads">Leads you want a month</label><input type="number" id="gabc-leads" min="1" step="1" value="20"></div>
+    <div><label for="gabc-cr">Website conversion rate (%)</label><input type="number" id="gabc-cr" min="0.5" max="50" step="0.5" value="5"></div>
+  </div>
+  <div class="out" aria-live="polite">
+    <div class="stat"><b id="gabc-spend">R0</b><span>monthly ad spend</span></div>
+    <div class="stat"><b id="gabc-daily">R0</b><span>daily budget</span></div>
+    <div class="stat"><b id="gabc-clicks">0</b><span>clicks a month</span></div>
+    <div class="stat"><b id="gabc-cpl">R0</b><span>cost per lead</span></div>
+  </div>
+  <p class="warn" id="gabc-warn" hidden>Below about R5,000 a month, most service businesses don't get enough clicks for Google to optimise. Consider fewer, more specific keywords or a higher budget.</p>
+  <p class="note">The CPC is pre-filled with the middle of your industry's range; change it if you know your own. Ad spend is paid to Google. Nines Media's Google Ads management starts from R2,500 a month.</p>
+  <a class="cta" href="/free-audit.html">Get a free Google Ads audit</a>
+</section>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  function r(n){return 'R'+Math.round(n).toLocaleString('en-ZA').replace(/\u00a0|\s/g,',')}
+  function calc(){
+    var cpc=Math.max(1,+$('gabc-cpc').value||1), leads=Math.max(1,+$('gabc-leads').value||1), cr=Math.min(50,Math.max(0.5,+$('gabc-cr').value||5))/100;
+    var clicks=Math.ceil(leads/cr), spend=clicks*cpc;
+    $('gabc-clicks').textContent=clicks.toLocaleString('en-ZA').replace(/\u00a0|\s/g,',');
+    $('gabc-spend').textContent=r(spend); $('gabc-daily').textContent=r(spend/30.4); $('gabc-cpl').textContent=r(spend/leads);
+    $('gabc-warn').hidden = spend>=5000;
+  }
+  $('gabc-ind').addEventListener('change',function(){$('gabc-cpc').value=this.value;calc()});
+  ['gabc-cpc','gabc-leads','gabc-cr'].forEach(function(id){$(id).addEventListener('input',calc)});
+  calc();
+})();
+</script>
+
 
     <h2>The 5 Biggest Drivers of High CPC</h2>
     <ul>

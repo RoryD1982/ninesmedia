@@ -164,7 +164,71 @@
       <tr><td>Growth / Lead-Gen Site</td><td>R20,000–R60,000</td><td>Custom design, conversion-focused layout, Google Analytics, Google Ads tracking, integrated CRM, speed-optimised.</td></tr>
       <tr><td>E-commerce</td><td>R25,000–R150,000</td><td>Depends heavily on product count, payment gateway, and custom features. Shopify vs. WooCommerce vs. custom build.</td></tr>
       <tr><td>Enterprise / Custom</td><td>R150,000–R500,000+</td><td>Custom development, integrations with internal systems, advanced functionality, dedicated project team.</td></tr>
-    </table></div>
+    </table>
+</div>
+<style>
+.nm-calc{background:#0a0a0a;color:#fff;border-radius:14px;padding:clamp(1.25rem,3vw,2rem);margin:2rem 0}
+.nm-calc h3{font-family:'Barlow Condensed',sans-serif;font-size:1.6rem;margin:0 0 .25rem;color:#fff}
+.nm-calc .sub{color:#bbb;margin:0 0 1.25rem;font-size:.95rem}
+.nm-calc .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.nm-calc label{display:block;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:#bbb;margin-bottom:.35rem;font-weight:600}
+.nm-calc select,.nm-calc input[type=number]{width:100%;padding:.65rem .7rem;border-radius:8px;border:1px solid #333;background:#161616;color:#fff;font-size:1rem}
+.nm-calc .checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.4rem .9rem;margin-top:1rem}
+.nm-calc .checks label{text-transform:none;letter-spacing:0;font-size:.95rem;color:#eee;font-weight:400;display:flex;gap:.5rem;align-items:center;margin:0}
+.nm-calc .out{margin-top:1.5rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem}
+.nm-calc .stat{background:#161616;border-radius:10px;padding:1rem}
+.nm-calc .stat b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:1.9rem;color:#FF2D6B;line-height:1.1}
+.nm-calc .stat span{font-size:.85rem;color:#bbb}
+.nm-calc .note{font-size:.85rem;color:#aaa;margin-top:1rem}
+.nm-calc .warn{color:#FFB3C7;font-size:.9rem;margin-top:.75rem}
+.nm-calc a.cta{display:inline-block;margin-top:1rem;background:#FF2D6B;color:#fff;padding:.75rem 1.2rem;border-radius:8px;text-decoration:none;font-weight:600}
+</style>
+<section class="nm-calc" id="website-cost-calculator" aria-labelledby="wcc-h">
+  <h3 id="wcc-h">Website Cost Calculator</h3>
+  <p class="sub">Pick what you need and get an estimated price range, based on the South African market ranges in this guide.</p>
+  <div class="grid">
+    <div><label for="wcc-type">Type of website</label>
+      <select id="wcc-type"><option value="basic">Business website (brochure)</option><option value="lead" selected>Lead-generation website</option><option value="shop">Online store (e-commerce)</option></select></div>
+    <div><label for="wcc-pages">Number of pages</label>
+      <select id="wcc-pages"><option value="1">Up to 5</option><option value="1.15" selected>6 to 10</option><option value="1.35">11 to 20</option><option value="1.6">More than 20</option></select></div>
+    <div><label for="wcc-design">Design</label>
+      <select id="wcc-design"><option value="1">Template, customised</option><option value="1.25" selected>Fully custom design</option></select></div>
+  </div>
+  <div class="checks">
+    <label><input type="checkbox" data-lo="3000" data-hi="8000"> Copywriting for every page</label>
+    <label><input type="checkbox" data-lo="3000" data-hi="8000"> SEO setup and keyword research</label>
+    <label><input type="checkbox" data-lo="2000" data-hi="6000"> Online booking or advanced forms</label>
+    <label><input type="checkbox" data-lo="3000" data-hi="10000"> CRM or email-marketing integration</label>
+    <label><input type="checkbox" data-lo="1500" data-hi="4000"> Blog set up with first posts</label>
+    <label><input type="checkbox" data-lo="4000" data-hi="12000"> Second language</label>
+    <label id="wcc-prod-wrap" hidden><input type="checkbox" data-lo="3000" data-hi="8000" id="wcc-prod"> Product upload (up to 100 products)</label>
+  </div>
+  <div class="out" aria-live="polite">
+    <div class="stat"><b id="wcc-build">R0</b><span>estimated build cost (once-off)</span></div>
+    <div class="stat"><b id="wcc-month">R0</b><span>hosting and maintenance a month</span></div>
+  </div>
+  <p class="note">Estimates only, using the market ranges above. Nines Media builds fast, mobile-first websites from R15,000, quoted after a short discovery call.</p>
+  <a class="cta" href="/free-audit.html">Get an exact quote</a>
+</section>
+<script>
+(function(){
+  var base={basic:[6000,15000],lead:[18000,40000],shop:[25000,60000]};
+  var mon={basic:[600,1500],lead:[700,2000],shop:[1000,3000]};
+  var $=function(id){return document.getElementById(id)};
+  function r(n,s){s=s||500;return 'R'+(Math.round(n/s)*s).toLocaleString('en-ZA').replace(/\u00a0|\s/g,',')}
+  function calc(){
+    var t=$('wcc-type').value, f=parseFloat($('wcc-pages').value)*parseFloat($('wcc-design').value);
+    $('wcc-prod-wrap').hidden = t!=='shop'; if(t!=='shop') $('wcc-prod').checked=false;
+    var lo=base[t][0]*f, hi=base[t][1]*f;
+    document.querySelectorAll('#website-cost-calculator .checks input:checked').forEach(function(c){lo+=+c.dataset.lo;hi+=+c.dataset.hi});
+    $('wcc-build').textContent=r(lo)+' – '+r(hi);
+    $('wcc-month').textContent=r(mon[t][0],100)+' – '+r(mon[t][1],100);
+  }
+  document.querySelectorAll('#website-cost-calculator select, #website-cost-calculator input').forEach(function(e){e.addEventListener('change',calc)});
+  calc();
+})();
+</script>
+
 
     <h2>What Every Website Should Include (Non-Negotiables)</h2>
     <ul>
