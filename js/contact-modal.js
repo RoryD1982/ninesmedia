@@ -25,7 +25,12 @@
 @media(max-width:520px){.nm-cm .r{grid-template-columns:1fr}}\
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .nm-cm-box{background:#141414;color:#fff}:root:not([data-theme=light]) .nm-cm h2{color:#fff}:root:not([data-theme=light]) .nm-cm label{color:#ccc}:root:not([data-theme=light]) .nm-cm input,:root:not([data-theme=light]) .nm-cm select,:root:not([data-theme=light]) .nm-cm textarea{background:#0a0a0a;color:#fff;border-color:#333}:root:not([data-theme=light]) .nm-cm button[type=submit]{background:#FF2D6B}:root:not([data-theme=light]) .nm-cm .alt a{color:#fff}}\
 :root[data-theme=dark] .nm-cm-box{background:#141414;color:#fff}:root[data-theme=dark] .nm-cm h2{color:#fff}:root[data-theme=dark] .nm-cm label{color:#ccc}:root[data-theme=dark] .nm-cm input,:root[data-theme=dark] .nm-cm select,:root[data-theme=dark] .nm-cm textarea{background:#0a0a0a;color:#fff;border-color:#333}:root[data-theme=dark] .nm-cm button[type=submit]{background:#FF2D6B}\
-@media(prefers-reduced-motion:reduce){.nm-cm.open{animation:none}}';
+@media(prefers-reduced-motion:reduce){.nm-cm.open{animation:none}}\
+.nm-cm-tab{position:fixed;left:0;top:50%;z-index:9990;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;background:#FF2D6B;color:#fff;border:0;padding:1.1rem .7rem;font:600 .75rem/1 Inter,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;border-radius:0 6px 6px 0;box-shadow:0 6px 20px rgba(255,45,107,.35);transition:padding .2s ease,background .2s ease}\
+.nm-cm-tab:hover,.nm-cm-tab:focus-visible{background:#0a0a0a;padding-left:1rem}\
+.nm-cm-tab:focus-visible{outline:2px solid #FF2D6B;outline-offset:2px}\
+@media(max-width:760px){.nm-cm-tab{top:auto;bottom:1.25rem;left:1rem;transform:none;writing-mode:horizontal-tb;padding:.85rem 1.1rem;border-radius:30px;font-size:.7rem}.nm-cm-tab:hover{padding-left:1.1rem}}\
+@media print{.nm-cm-tab{display:none}}';
   var opts = ['Google Ads / PPC Management', 'Facebook &amp; Meta Advertising', 'LinkedIn / YouTube / TikTok Ads', 'Social Media Management', 'Branding &amp; Creative Design', 'Content Creation', 'Digital Strategy &amp; AI Marketing', 'AI Visibility &amp; ChatGPT Listing', 'Website Design &amp; Development', 'White-label for agencies', 'Consulting &amp; Training', 'Something else'];
   var html = '<div class="nm-cm" id="nm-cm" role="dialog" aria-modal="true" aria-labelledby="nm-cm-h" aria-hidden="true"><div class="nm-cm-box">' +
     '<button type="button" class="nm-cm-x" aria-label="Close">&times;</button>' +
@@ -43,9 +48,10 @@
     '<p class="alt">Prefer to chat? <a href="https://wa.me/27786975931">WhatsApp us</a> or call <a href="tel:+27786975931">078 697 5931</a>.</p>' +
     '</form></div></div>';
   var built = false, modal, form, st, lastFocus;
+  var styled = false;
+  function style() { if (styled) return; styled = true; var s = document.createElement('style'); s.textContent = css; document.head.appendChild(s); }
   function build() {
-    if (built) return; built = true;
-    var s = document.createElement('style'); s.textContent = css; document.head.appendChild(s);
+    if (built) return; built = true; style();
     var w = document.createElement('div'); w.innerHTML = html; modal = w.firstChild; document.body.appendChild(modal);
     form = modal.querySelector('form'); st = modal.querySelector('.st');
     modal.querySelector('.nm-cm-x').addEventListener('click', close);
@@ -95,5 +101,13 @@
     if (u.origin !== location.origin || !/\/contact\.html$/.test(u.pathname) || u.hash) return;
     e.preventDefault(); open();
   });
+  function addTab() {
+    if (document.querySelector('.nm-cm-tab')) return;
+    style();
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'nm-cm-tab'; b.textContent = 'Get in touch';
+    b.setAttribute('aria-haspopup', 'dialog'); b.addEventListener('click', open);
+    document.body.appendChild(b);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addTab); else addTab();
   window.nmOpenContact = open;
 })();
