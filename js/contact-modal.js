@@ -81,8 +81,12 @@
         .then(function () { btn.disabled = false; btn.textContent = 'Send Message'; });
     });
   }
-  function open() {
+  function open(mode) {
     build(); lastFocus = document.activeElement;
+    var q = mode === 'quote';
+    modal.querySelector('.nm-cm-label').textContent = q ? 'Free quote' : 'Get in touch';
+    modal.querySelector('#nm-cm-h').textContent = q ? 'Get a Free Quote' : "Let's Talk";
+    modal.querySelector('input[name=_subject]').value = q ? 'Free quote request (popup form)' : 'Website enquiry (popup form)';
     modal.querySelector('#nm-cm-page').value = location.href;
     modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false');
     document.documentElement.style.overflow = 'hidden';
@@ -99,13 +103,13 @@
     var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
     var u; try { u = new URL(a.getAttribute('href'), location.href); } catch (x) { return; }
     if (u.origin !== location.origin || !/\/contact\.html$/.test(u.pathname) || u.hash) return;
-    e.preventDefault(); open();
+    e.preventDefault(); open('contact');
   });
   function addTab() {
     if (document.querySelector('.nm-cm-tab')) return;
     style();
-    var b = document.createElement('button'); b.type = 'button'; b.className = 'nm-cm-tab'; b.textContent = 'Get in touch';
-    b.setAttribute('aria-haspopup', 'dialog'); b.addEventListener('click', open);
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'nm-cm-tab'; b.textContent = 'Get a Free Quote';
+    b.setAttribute('aria-haspopup', 'dialog'); b.addEventListener('click', function () { open('quote'); });
     document.body.appendChild(b);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addTab); else addTab();
