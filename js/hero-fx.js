@@ -83,7 +83,7 @@
       var o = dark ? (k === 'd' ? .28 : .12) : (k === 'd' ? .2 : .08); // very subtle
       b.style.cssText = 'width:' + size + 'px;height:' + size + 'px;left:' + left + '%;' +
         '--o:' + o + ';--h:' + H + 'px;--rot:' + (Math.random() > .5 ? '' : '-') + (90 + Math.random() * 270 | 0) + 'deg;' +
-        'animation-duration:' + (14 + Math.random() * 16).toFixed(1) + 's;animation-delay:-' + (Math.random() * 28).toFixed(1) + 's';
+        'animation-duration:' + (35 + Math.random() * 40).toFixed(1) + 's;animation-delay:-' + (Math.random() * 70).toFixed(1) + 's';
       shapes.appendChild(b);
     });
 
@@ -99,7 +99,7 @@
       for (var i = 0; i < Math.min(n, 110); i++) {
         // fewer nodes over the text column on the left
         var x = Math.random(); if (x < .45 && Math.random() < .55) x = .45 + Math.random() * .55;
-        nodes.push({ x: x * W, y: Math.random() * Hh, vx: (Math.random() - .5) * .3 * DPR, vy: (Math.random() - .5) * .3 * DPR,
+        nodes.push({ x: x * W, y: Math.random() * Hh, vx: (Math.random() - .5) * .12 * DPR, vy: (Math.random() - .5) * .12 * DPR,
           r: (Math.random() * 1.8 + .9) * DPR, c: cols[Math.random() * cols.length | 0] });
       }
       pulses = [];
@@ -129,7 +129,7 @@
       }
       ctx.globalAlpha = 1;
       pulses = pulses.filter(function (p) {
-        p.t += .014;
+        p.t += .0056;
         var x = p.a.x + (p.b.x - p.a.x) * p.t, y = p.a.y + (p.b.y - p.a.y) * p.t, R = 11 * DPR;
         var g = ctx.createRadialGradient(x, y, 0, x, y, R);
         g.addColorStop(0, dark ? 'rgba(255,255,255,.95)' : 'rgba(255,45,107,.95)');
