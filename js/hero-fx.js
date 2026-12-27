@@ -75,7 +75,7 @@
     var shapes = layer.querySelector('.nm-fx-shapes');
     var kinds = ['r', 'r', 's', 'p', 'd', 'd', 'r', 's', 'p', 'd', 'r', 'd'];
     var H = hero.offsetHeight + 120;
-    if (hero.hasAttribute('data-fx-no-shapes')) kinds = [];
+    kinds = []; // floating outline shapes switched off site-wide (Dec 2026)
     kinds.forEach(function (k, i) {
       var b = document.createElement('b'); b.className = k;
       var size = k === 'd' ? 4 + Math.random() * 5 : 14 + Math.random() * 34;
