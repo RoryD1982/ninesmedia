@@ -1878,3 +1878,13 @@ footer {
 .svc-more-cover{position:absolute;inset:0;z-index:2}
 .svc-card:hover .svc-more{text-decoration:underline}
 .svc-card:focus-within{outline:2px solid var(--black);outline-offset:2px}
+
+/* Static headers in dark mode: keep headline and intro readable on the black background */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .static-hero h1{color:#fff !important}
+  :root:not([data-theme="light"]) .static-hero h1 + p{color:#bdbdbd !important}
+  :root:not([data-theme="light"]) .static-hero .btn-secondary{color:#fff !important;border-color:rgba(255,255,255,.35) !important}
+}
+:root[data-theme="dark"] .static-hero h1{color:#fff !important}
+:root[data-theme="dark"] .static-hero h1 + p{color:#bdbdbd !important}
+:root[data-theme="dark"] .static-hero .btn-secondary{color:#fff !important;border-color:rgba(255,255,255,.35) !important}
