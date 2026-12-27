@@ -52,10 +52,10 @@
       '.nm-fx-light .nm-fx-orbs i{opacity:.3}.nm-fx-light .nm-fx-orbs i:nth-child(3){opacity:.16}' +
       '.nm-fx-dark .nm-fx-orbs i{opacity:.5}.nm-fx-dark .nm-fx-orbs i:nth-child(3){opacity:.25}' +
       '@keyframes nmDrift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-6vw,4vw) scale(1.15)}100%{transform:translate(4vw,-3vw) scale(.92)}}' +
-      '.nm-fx-shapes b{position:absolute;bottom:-60px;display:block;border:1.5px solid #FF2D6B;opacity:0;animation:nmRise linear infinite}' +
+      '.nm-fx-shapes b{position:absolute;bottom:-60px;display:block;border:1px solid #FF2D6B;opacity:0;animation:nmRise linear infinite}' +
       '.nm-fx-shapes b.r{border-radius:50%}.nm-fx-shapes b.s{border-radius:6px}' +
       '.nm-fx-shapes b.p{border:0;background:linear-gradient(#FF2D6B,#FF2D6B) center/100% 1.5px no-repeat,linear-gradient(#FF2D6B,#FF2D6B) center/1.5px 100% no-repeat}' +
-      '.nm-fx-shapes b.d{border:0;border-radius:50%;background:#FF2D6B;box-shadow:0 0 14px 3px rgba(255,45,107,.7)}' +
+      '.nm-fx-shapes b.d{border:0;border-radius:50%;background:#FF2D6B;box-shadow:0 0 10px 2px rgba(255,45,107,.35)}' +
       '@keyframes nmRise{0%{transform:translateY(0) rotate(0);opacity:0}12%{opacity:var(--o)}85%{opacity:var(--o)}100%{transform:translateY(calc(-1 * var(--h))) rotate(var(--rot));opacity:0}}' +
       '.nm-fx-canvas{position:absolute;inset:0;width:100%;height:100%}' +
       '.nm-fx-light .nm-fx-canvas{opacity:.8}.nm-fx-dark .nm-fx-canvas{opacity:.9}' +
@@ -75,12 +75,12 @@
     var shapes = layer.querySelector('.nm-fx-shapes');
     var kinds = ['r', 'r', 's', 'p', 'd', 'd', 'r', 's', 'p', 'd', 'r', 'd'];
     var H = hero.offsetHeight + 120;
-    kinds = []; // floating outline shapes switched off site-wide (Dec 2026)
+    if (hero.hasAttribute('data-fx-no-shapes')) kinds = [];
     kinds.forEach(function (k, i) {
       var b = document.createElement('b'); b.className = k;
       var size = k === 'd' ? 4 + Math.random() * 5 : 14 + Math.random() * 34;
       var left = (i % 3 === 0 ? 8 + Math.random() * 30 : 45 + Math.random() * 52);
-      var o = dark ? (k === 'd' ? .9 : .45) : (k === 'd' ? .7 : .35);
+      var o = dark ? (k === 'd' ? .28 : .12) : (k === 'd' ? .2 : .08); // very subtle
       b.style.cssText = 'width:' + size + 'px;height:' + size + 'px;left:' + left + '%;' +
         '--o:' + o + ';--h:' + H + 'px;--rot:' + (Math.random() > .5 ? '' : '-') + (90 + Math.random() * 270 | 0) + 'deg;' +
         'animation-duration:' + (14 + Math.random() * 16).toFixed(1) + 's;animation-delay:-' + (Math.random() * 28).toFixed(1) + 's';
