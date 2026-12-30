@@ -24,8 +24,8 @@
 </script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#fff;--surface:#f8f8f6;--border:#e8e8e4;--text:#1a1a1a;--muted:#6b6b6b;--accent:#e8431a;--accent2:#1a3e5c;font-size:16px}
-@media(prefers-color-scheme:dark){:root{--bg:#111;--surface:#1c1c1c;--border:#2a2a2a;--text:#f0f0ee;--muted:#999;--accent:#f05a35;--accent2:#4a8ab5}}
+:root{--bg:#fff;--surface:#f8f8f6;--border:#e8e8e4;--text:#1a1a1a;--muted:#6b6b6b;--accent:#FF2D6B;--accent2:#1A1A1A;font-size:16px}
+@media(prefers-color-scheme:dark){:root{--bg:#111;--surface:#1c1c1c;--border:#2a2a2a;--text:#f0f0ee;--muted:#999;--accent:#FF2D6B;--accent2:#f0f0ee}}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
 a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 img{max-width:100%}
@@ -66,6 +66,27 @@ img{max-width:100%}
 .related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
 .related-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px;font-size:.9rem}
 .related-card a{color:var(--text);font-weight:600}
+</style>
+<style id="nm-unify">
+/* Brand alignment: pink + black, matching service pages (Dec 2026) */
+:root{--accent:#FF2D6B;--accent2:#1A1A1A;--surface:#F8F8F6;--border:#E8E8E5}
+@media(prefers-color-scheme:dark){:root{--accent:#FF2D6B;--accent2:#f0f0ee;--surface:#1c1c1c;--border:#2a2a2a}}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+.hero{background:var(--surface);color:var(--text);padding:4.5rem 1.5rem 3.5rem;border-bottom:1px solid var(--border)}
+.hero-inner{max-width:732px}
+.hero .crumbs{font-size:.8rem;color:var(--muted);margin-bottom:1rem}
+.hero .crumbs a{color:var(--muted);text-decoration:none}.hero .crumbs a:hover{color:var(--accent)}
+.hero-eyebrow{display:inline-block;background:var(--accent);color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.3rem .85rem;border-radius:50px;margin-bottom:1.25rem;opacity:1}
+.hero h1{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:clamp(2rem,5vw,3rem);line-height:1.12;color:var(--text);margin-bottom:1.25rem}
+.hero-meta{color:var(--muted);opacity:1;font-size:.85rem}
+.hero-meta a{color:var(--muted)!important}
+.article-wrap h2{font-family:'Barlow Condensed',sans-serif;font-size:1.7rem;font-weight:700;line-height:1.2;margin:2.5rem 0 .9rem;color:var(--text)}
+.article-wrap h3{font-family:'Barlow Condensed',sans-serif;font-size:1.3rem;font-weight:700}
+.article-wrap th{background:var(--surface);color:var(--text);font-family:'Barlow Condensed',sans-serif;font-size:.95rem;font-weight:700;border-bottom:2px solid var(--border)}
+.cta-box{background:#0a0a0a;color:#fff;border-radius:4px}
+.cta-box h3{font-family:'Barlow Condensed',sans-serif;font-size:1.6rem;font-weight:700}
+.cta-btn{border-radius:2px;font-family:'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.callout{border-left-color:var(--accent)}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What are the biggest digital marketing trends in South Africa in 2026?", "acceptedAnswer": {"@type": "Answer", "text": "AI-assisted content and campaigns, short-form video, AI search and zero-click results, WhatsApp as a sales channel, first-party data under POPIA, and maturing automated ad formats like Performance Max."}}, {"@type": "Question", "name": "How should small businesses respond to AI search?", "acceptedAnswer": {"@type": "Answer", "text": "Publish clear answers to customer questions, show real expertise and who's behind the business, keep technical SEO healthy, and build mentions and reviews across the web."}}, {"@type": "Question", "name": "Is AI-generated content bad for SEO?", "acceptedAnswer": {"@type": "Answer", "text": "Not automatically. Google rewards helpful content however it's made, but mass-produced, unedited AI content without original insight tends to perform poorly."}}]}</script>
 <style id="nm-dd-css">
@@ -132,6 +153,7 @@ main h3,article h3{font-size:1.3rem}
 </div>
 <header class="hero">
   <div class="hero-inner">
+    <p class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a></p>
     <p class="hero-eyebrow">Strategy</p>
     <h1>Digital Marketing Trends South Africa 2026: What's Working Right Now</h1>
     <div class="hero-meta"><span>By <a href="/team/brandon-howard.html" rel="author" style="color:inherit;text-decoration:underline">Brandon Howard</a></span><span>2026-10-12</span><span>8 min read</span></div>
